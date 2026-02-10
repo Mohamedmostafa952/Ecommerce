@@ -1,0 +1,23 @@
+import 'package:ecommerce/core/routes_manager/routes.dart';
+import 'package:ecommerce/features/authentication/presentation/screens/login.dart';
+import 'package:ecommerce/features/onboarding/presentation/screens/onboarding.dart';
+import 'package:flutter/material.dart';
+
+class RoutesGenerator {
+  static Route<dynamic> getRoute(RouteSettings settings) {
+    switch (settings.name) {
+      case Routes.onboarding:
+        return MaterialPageRoute(builder: (_) => Onboarding());
+      case Routes.login:
+        return MaterialPageRoute(builder: (_) => Login());
+      default:
+        return undefinedRoute();
+    }
+  }
+
+  static Route<dynamic> undefinedRoute() {
+    return MaterialPageRoute(
+      builder: (_) => Scaffold(body: Center(child: Text("Undefined Route"))),
+    );
+  }
+}
