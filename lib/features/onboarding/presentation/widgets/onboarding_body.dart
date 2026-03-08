@@ -33,7 +33,7 @@ class OnboardingBody extends StatelessWidget {
               Text(
                 onboardingDm.bodyText,
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium,
+                style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
           ),

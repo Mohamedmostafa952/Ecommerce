@@ -53,12 +53,13 @@ class _OnboardingState extends State<Onboarding> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Dots(currentPage: currentPage,),
-                      SizedBox(height: 20.h,),
+                      Dots(currentPage: currentPage),
+                      SizedBox(height: 20.h),
                       CustomElevatedButton(
                         text: "Next",
                         onPressed: () {
-                          if (currentPage < 2) {
+                          if (currentPage <
+                              ConstantsManager.onboardingItems.length - 1) {
                             pageController.nextPage(
                               duration: Duration(seconds: 1),
                               curve: Curves.easeInOut,

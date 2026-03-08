@@ -9,7 +9,7 @@ class CustomElevatedButton extends StatelessWidget {
     this.textColor = ColorsManager.white,
     this.backgroundColor = ColorsManager.purple,
     required this.onPressed,
-    this.elevation = 1,
+    this.elevation = 1, this.padding,
   });
 
   final String text;
@@ -17,6 +17,7 @@ class CustomElevatedButton extends StatelessWidget {
   final Color backgroundColor;
   final VoidCallback onPressed;
   final double elevation;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +28,8 @@ class CustomElevatedButton extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12.r),
         ),
-        elevation: elevation
+        elevation: elevation,
+        padding: padding,
       ),
       child: Text(
         text,
