@@ -2,7 +2,7 @@ import 'package:ecommerce/core/resources/colors_manager.dart';
 import 'package:ecommerce/core/resources/constants_manager.dart';
 import 'package:ecommerce/core/routes_manager/routes.dart';
 import 'package:ecommerce/core/widgets/custom_elevated_button.dart';
-import 'package:ecommerce/features/onboarding/presentation/widgets/dots.dart';
+import 'package:ecommerce/core/widgets/dots.dart';
 import 'package:ecommerce/features/onboarding/presentation/widgets/onboarding_body.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

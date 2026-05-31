@@ -20,4 +20,9 @@ class ConstantsManager {
           "Explore diverse collections, colors, and styles—all in one place. Shop freely and create your own fashion statement",
     ),
   ];
+  static const List<String> adsImages = [
+    ImagesManager.carouselSlider1,
+    ImagesManager.carouselSlider2,
+    ImagesManager.carouselSlider3,
+  ];
 }

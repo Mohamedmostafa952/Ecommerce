@@ -37,11 +37,31 @@ class ThemeManager {
         fontSize: 18.sp,
         color: ColorsManager.grey,
       ),
+      headlineMedium: GoogleFonts.poppins(
+        fontWeight: FontWeight.w600,
+        fontSize: 16.sp,
+        color: ColorsManager.black,
+      ),
       bodySmall: GoogleFonts.poppins(
         fontWeight: FontWeight.w600,
         fontSize: 14.sp,
         color: ColorsManager.grey,
       ),
+      titleSmall: GoogleFonts.poppins(
+        fontWeight: FontWeight.w300,
+        fontSize: 14.sp,
+        color: ColorsManager.black
+      ),
+      displaySmall: GoogleFonts.poppins(
+        fontWeight: FontWeight.w600,
+        fontSize: 16.sp,
+        color: ColorsManager.purple,
+      ),
+      displayMedium: GoogleFonts.poppins(
+        fontWeight: FontWeight.w600,
+        fontSize: 18.sp,
+        color: ColorsManager.black
+      )
     ),
     inputDecorationTheme: InputDecorationTheme(
       prefixIconColor: ColorsManager.grey,
@@ -80,6 +100,21 @@ class ThemeManager {
           ),
           padding: REdgeInsets.all(12)
       )
+    ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: ColorsManager.whiteF8,
+      type: BottomNavigationBarType.fixed,
+
+      selectedLabelStyle: GoogleFonts.poppins(
+        fontWeight: FontWeight.w500,
+        fontSize: 12.sp,
+        color: ColorsManager.purple,
+      ),
+      unselectedLabelStyle: GoogleFonts.poppins(
+        fontWeight: FontWeight.w500,
+        fontSize: 12.sp,
+        color: ColorsManager.purple,
+      ),
     )
   );
 }

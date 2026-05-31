@@ -1,0 +1,79 @@
+import 'package:ecommerce/core/resources/assets_manager.dart';
+import 'package:ecommerce/core/resources/colors_manager.dart';
+import 'package:ecommerce/core/widgets/custom_product.dart';
+import 'package:ecommerce/core/widgets/custom_text_form_field.dart';
+import 'package:ecommerce/features/main_layout/tabs/products/widgets/category_tab.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+class Products extends StatefulWidget {
+  const Products({super.key});
+
+  @override
+  State<Products> createState() => _ProductsState();
+}
+
+class _ProductsState extends State<Products> {
+  int selectedIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Padding(
+        padding: REdgeInsets.symmetric(horizontal: 4),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              CustomTextFormField(
+                text: "Search",
+                prefixIcon: Icon(Icons.search),
+                suffixIcon: Icon(Icons.tune),
+              ),
+              SizedBox(height: 8.h),
+              DefaultTabController(
+                length: 6,
+                child: TabBar(
+                  indicatorColor: Colors.transparent,
+                  dividerColor: Colors.transparent,
+                  isScrollable: true,
+                  labelPadding: REdgeInsets.symmetric(horizontal: 8),
+                  tabAlignment: TabAlignment.start,
+                  onTap: (newIndex) {
+                    // on category tab clicked
+                    setState(() {
+                      selectedIndex = newIndex;
+                    });
+                  },
+                  tabs: List.generate(6, (index) {
+                    return CategoryTab(
+                      title: "Clothes",
+                      imagePath: ImagesManager.clothes,
+                      isCategoryClicked: selectedIndex == index,
+                    );
+                  }),
+                ),
+              ),
+              SizedBox(height: 10.h),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 10,
+                  childAspectRatio: 0.8,
+                ),
+                itemCount: 15,
+                itemBuilder: (context, index) => CustomProduct(
+                  imagePath: ImagesManager.product,
+                  price: "16.335",
+                  title: "Nike Air Force",
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

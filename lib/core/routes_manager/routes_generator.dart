@@ -2,6 +2,7 @@ import 'package:ecommerce/core/routes_manager/routes.dart';
 import 'package:ecommerce/features/authentication/presentation/screens/login.dart';
 import 'package:ecommerce/features/authentication/presentation/screens/signup.dart';
 import 'package:ecommerce/features/main_layout/presentation/screens/main_layout.dart';
+import 'package:ecommerce/features/main_layout/tabs/profile/presentation/screens/edit_profile.dart';
 import 'package:ecommerce/features/onboarding/presentation/screens/onboarding.dart';
 import 'package:flutter/material.dart';
 
@@ -16,6 +17,8 @@ class RoutesGenerator {
         return MaterialPageRoute(builder: (_) => Signup());
       case Routes.mainLayout:
         return MaterialPageRoute(builder: (_) => MainLayout());
+      case Routes.editProfile:
+        return MaterialPageRoute(builder: (_) => EditProfile());
       default:
         return undefinedRoute();
     }

@@ -1,10 +1,69 @@
+import 'package:ecommerce/core/resources/assets_manager.dart';
+import 'package:ecommerce/features/main_layout/tabs/favorite/presentation/screens/favorite.dart';
+import 'package:ecommerce/features/main_layout/tabs/home/presentation/screens/home.dart';
+import 'package:ecommerce/features/main_layout/tabs/products/presentation/screens/products.dart';
+import 'package:ecommerce/features/main_layout/tabs/profile/presentation/screens/profile.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
-class MainLayout extends StatelessWidget {
+class MainLayout extends StatefulWidget {
   const MainLayout({super.key});
 
   @override
+  State<MainLayout> createState() => _MainLayoutState();
+}
+
+class _MainLayoutState extends State<MainLayout> {
+  int currentIndex = 0;
+
+  List<Widget> tabs = [Home(), Products(), Favorite(), Profile()];
+
+  @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body: tabs[currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: currentIndex,
+        onTap: (newIndex) {
+          setState(() {
+            currentIndex = newIndex;
+          });
+        },
+        items: [
+          BottomNavigationBarItem(
+            icon: SvgPicture.asset(
+              currentIndex == 0
+                  ? SvgIconsManager.selectedHomeIcon
+                  : SvgIconsManager.unselectedHomeIcon,
+            ),
+            label: "Home",
+          ),
+          BottomNavigationBarItem(
+            icon: SvgPicture.asset(
+              currentIndex == 1
+                  ? SvgIconsManager.selectedProductIcon
+                  : SvgIconsManager.unselectedProductIcon,
+            ),
+            label: "Explore",
+          ),
+          BottomNavigationBarItem(
+            icon: SvgPicture.asset(
+              currentIndex == 2
+                  ? SvgIconsManager.selectedFavoriteIcon
+                  : SvgIconsManager.unselectedFavoriteIcon,
+            ),
+            label: "Favorite",
+          ),
+          BottomNavigationBarItem(
+            icon: SvgPicture.asset(
+              currentIndex == 3
+                  ? SvgIconsManager.selectedProfileIcon
+                  : SvgIconsManager.unselectedProfileIcon,
+            ),
+            label: "Profile",
+          ),
+        ],
+      ),
+    );
   }
 }
