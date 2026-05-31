@@ -9,18 +9,24 @@ class CustomTextFormField extends StatelessWidget {
     required this.prefixIcon,
     this.suffixIcon,
     this.obscureText = false,
+    this.validator,
+    this.controller,
   });
 
   final String text;
   final Icon prefixIcon;
   final Widget? suffixIcon;
   final bool obscureText;
+  final String? Function(String?)? validator;
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
       padding: REdgeInsets.symmetric(vertical: 12.0),
       child: TextFormField(
+        validator: validator,
+        controller: controller,
         cursorColor: ColorsManager.black,
         obscureText: obscureText,
         decoration: InputDecoration(
