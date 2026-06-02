@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/config/theme_manager.dart';
 import 'package:ecommerce/core/extensions/context_extension.dart';
 import 'package:ecommerce/core/routes_manager/routes.dart';
@@ -14,11 +15,14 @@ class Ecommerce extends StatelessWidget {
       designSize: Size(context.screenWidth, context.screenHeight),
       minTextAdapt: true,
       splitScreenMode: true,
-      builder: (_,child) => MaterialApp(
+      builder: (_, child) => MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: ThemeManager.light,
         initialRoute: Routes.login,
         onGenerateRoute: RoutesGenerator.getRoute,
+        supportedLocales: context.supportedLocales,
+        localizationsDelegates: context.localizationDelegates,
+        locale: context.locale,
       ),
     );
   }

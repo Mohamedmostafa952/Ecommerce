@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/core/resources/colors_manager.dart';
 import 'package:ecommerce/core/widgets/custom_appbar.dart';
 import 'package:ecommerce/core/widgets/custom_elevated_button.dart';
@@ -22,19 +23,19 @@ class _EditProfileState extends State<EditProfile> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppbar(title: "Edit Profile"),
+      appBar: CustomAppbar(title: "editProfile".tr()),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             CustomUpdateWidget(
-              title: "Email",
+              title: "email".tr(),
               icon: Icons.alternate_email,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Current Email",
+                    "currentEmail".tr(),
                     style: Theme.of(
                       context,
                     ).textTheme.bodyMedium!.copyWith(fontSize: 16.sp),
@@ -46,32 +47,32 @@ class _EditProfileState extends State<EditProfile> {
                   ),
                   SizedBox(height: 12.h),
                   Text(
-                    "New Email",
+                    "newEmail".tr(),
                     style: Theme.of(
                       context,
                     ).textTheme.bodyMedium!.copyWith(fontSize: 16.sp),
                   ),
                   CustomTextFormField(
-                    text: "Enter your new email",
+                    text: "enterYourNewEmail".tr(),
                     prefixIcon: Icon(Icons.email),
                   ),
                 ],
               ),
             ),
             CustomUpdateWidget(
-              title: "Password",
+              title: "password".tr(),
               icon: Icons.key,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "Current Password",
+                    "currentPassword".tr(),
                     style: Theme.of(
                       context,
                     ).textTheme.bodyMedium!.copyWith(fontSize: 16.sp),
                   ),
                   CustomPasswordTextField(
-                    text: "Enter your Password",
+                    text: "enterYourPassword".tr(),
                     onTap: () {
                       setState(() {
                         isCurrentPasswordVisible = !isCurrentPasswordVisible;
@@ -88,13 +89,13 @@ class _EditProfileState extends State<EditProfile> {
                   ),
                   SizedBox(height: 14.h),
                   Text(
-                    "New Password",
+                    "newPassword".tr(),
                     style: Theme.of(
                       context,
                     ).textTheme.bodyMedium!.copyWith(fontSize: 16.sp),
                   ),
                   CustomPasswordTextField(
-                    text: "Enter your New Password",
+                    text: "enterYourNewPassword".tr(),
                     onTap: () {
                       setState(() {
                         isCurrentNewPasswordVisible =
@@ -104,13 +105,13 @@ class _EditProfileState extends State<EditProfile> {
                     isVisible: isCurrentNewPasswordVisible,
                   ),
                   Text(
-                    "Confirm New Password",
+                    "confirmNewPassword".tr(),
                     style: Theme.of(
                       context,
                     ).textTheme.bodyMedium!.copyWith(fontSize: 16.sp),
                   ),
                   CustomPasswordTextField(
-                    text: "Repeat your New Password",
+                    text: "confirmYourNewPassword".tr(),
                     onTap: () {
                       setState(() {
                         isCurrentReNewPasswordVisible =
@@ -124,7 +125,7 @@ class _EditProfileState extends State<EditProfile> {
             ),
             Padding(
               padding: REdgeInsets.only(bottom: 8.0, left: 16, right: 16),
-              child: CustomElevatedButton(text: "Save Changes", onPressed: (){}),
+              child: CustomElevatedButton(text: "saveChanges".tr(), onPressed: (){}),
             )
           ],
         ),

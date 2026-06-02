@@ -1,12 +1,15 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/colors_manager.dart';
 import 'package:ecommerce/core/routes_manager/routes.dart';
 import 'package:ecommerce/core/widgets/custom_elevated_button.dart';
 import 'package:ecommerce/features/main_layout/tabs/profile/presentation/widgets/custom_lang_option.dart';
 import 'package:ecommerce/features/main_layout/tabs/profile/presentation/widgets/custom_profile_option.dart';
+import 'package:ecommerce/providers/lang_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:provider/provider.dart';
 
 class Profile extends StatefulWidget {
   const Profile({super.key});
@@ -17,10 +20,12 @@ class Profile extends StatefulWidget {
 
 class _ProfileState extends State<Profile> {
   bool isEnabled = false;
-  int? selectedValue = 1;
+  late LangConfig langConfig;
 
   @override
   Widget build(BuildContext context) {
+    langConfig = Provider.of<LangConfig>(context);
+
     return SafeArea(
       child: Center(
         child: Padding(
@@ -45,11 +50,11 @@ class _ProfileState extends State<Profile> {
                 onTap: () {
                   Navigator.pushNamed(context, Routes.editProfile);
                 },
-                title: "Profile",
+                title: "profile".tr(),
                 leadingIcon: Icon(Icons.person),
               ),
               CustomProfileOption(
-                title: "Notification",
+                title: "notification".tr(),
                 leadingIcon: SvgPicture.asset(
                   SvgIconsManager.notificationIcon,
                   height: 20.h,
@@ -73,7 +78,7 @@ class _ProfileState extends State<Profile> {
               ),
               CustomProfileOption(
                 onTap: showLangModalSheet,
-                title: "Language",
+                title: "language".tr(),
                 leadingIcon: SvgPicture.asset(
                   SvgIconsManager.langIcon,
                   height: 20.h,
@@ -83,7 +88,9 @@ class _ProfileState extends State<Profile> {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      selectedValue == 1 ? "English" : "Arabic",
+                      langConfig.getLangValue(context) == 1
+                          ? "english".tr()
+                          : "arabic".tr(),
                       style: Theme.of(context).textTheme.titleSmall,
                     ),
                     SizedBox(width: 4.w),
@@ -93,7 +100,7 @@ class _ProfileState extends State<Profile> {
               ),
               CustomProfileOption(
                 onTap: () {},
-                title: "About us",
+                title: "aboutUs".tr(),
                 leadingIcon: SvgPicture.asset(
                   SvgIconsManager.infoIcon,
                   height: 20.h,
@@ -108,7 +115,7 @@ class _ProfileState extends State<Profile> {
   }
 
   void showLangModalSheet() {
-    print(selectedValue);
+    int selectedValue = langConfig.getLangValue(context);
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -130,40 +137,35 @@ class _ProfileState extends State<Profile> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    "Choose Language",
+                    "chooseLanguage".tr(),
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                   SizedBox(height: 10.h),
                   CustomLangOption(
-                    title: "English",
+                    title: "english".tr(),
                     selectedValue: selectedValue,
                     value: 1,
                     onRadioTab: (value) {
                       setModalState(() {
-                        selectedValue = value;
-                      });
-                      setState(() {
-                        selectedValue = value;
+                        selectedValue = value!;
                       });
                     },
                   ),
                   CustomLangOption(
-                    title: "Arabic",
+                    title: "arabic".tr(),
                     selectedValue: selectedValue,
                     value: 2,
                     onRadioTab: (value) {
                       setModalState(() {
-                        selectedValue = value;
-                      });
-                      setState(() {
-                        selectedValue = value;
+                        selectedValue = value!;
                       });
                     },
                   ),
                   SizedBox(height: 10.h),
                   CustomElevatedButton(
-                    text: "Save",
+                    text: "save".tr(),
                     onPressed: () {
+                      langConfig.changeLang(context, selectedValue);
                       Navigator.pop(context);
                     },
                   ),

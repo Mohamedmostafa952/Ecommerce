@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/features/main_layout/tabs/favorite/presentation/screens/favorite.dart';
 import 'package:ecommerce/features/main_layout/tabs/home/presentation/screens/home.dart';
@@ -36,7 +37,7 @@ class _MainLayoutState extends State<MainLayout> {
                   ? SvgIconsManager.selectedHomeIcon
                   : SvgIconsManager.unselectedHomeIcon,
             ),
-            label: "Home",
+            label: "home".tr(),
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
@@ -44,7 +45,7 @@ class _MainLayoutState extends State<MainLayout> {
                   ? SvgIconsManager.selectedProductIcon
                   : SvgIconsManager.unselectedProductIcon,
             ),
-            label: "Explore",
+            label: "explore".tr(),
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
@@ -52,7 +53,7 @@ class _MainLayoutState extends State<MainLayout> {
                   ? SvgIconsManager.selectedFavoriteIcon
                   : SvgIconsManager.unselectedFavoriteIcon,
             ),
-            label: "Favorite",
+            label: "fav".tr(),
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
@@ -60,7 +61,7 @@ class _MainLayoutState extends State<MainLayout> {
                   ? SvgIconsManager.selectedProfileIcon
                   : SvgIconsManager.unselectedProfileIcon,
             ),
-            label: "Profile",
+            label: "profile".tr(),
           ),
         ],
       ),

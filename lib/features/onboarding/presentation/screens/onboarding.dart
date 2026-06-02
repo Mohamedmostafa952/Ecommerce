@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/core/resources/colors_manager.dart';
 import 'package:ecommerce/core/resources/constants_manager.dart';
 import 'package:ecommerce/core/routes_manager/routes.dart';
@@ -56,7 +57,7 @@ class _OnboardingState extends State<Onboarding> {
                       Dots(currentPage: currentPage),
                       SizedBox(height: 20.h),
                       CustomElevatedButton(
-                        text: "Next",
+                        text: "next".tr(),
                         onPressed: () {
                           if (currentPage <
                               ConstantsManager.onboardingItems.length - 1) {
@@ -74,7 +75,7 @@ class _OnboardingState extends State<Onboarding> {
                       ),
                       SizedBox(height: 10.h),
                       CustomElevatedButton(
-                        text: "Skip",
+                        text: "skip".tr(),
                         onPressed: () {
                           Navigator.pushReplacementNamed(context, Routes.login);
                         },

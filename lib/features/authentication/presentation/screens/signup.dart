@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/core/extensions/string_valid.dart';
 import 'package:ecommerce/core/resources/colors_manager.dart';
 import 'package:ecommerce/core/routes_manager/routes.dart';
@@ -53,7 +54,7 @@ class _SignupState extends State<Signup> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppbar(title: "Create Account"),
+      appBar: CustomAppbar(title: "createAccount".tr()),
       body: Padding(
         padding: REdgeInsets.all(16.0),
         child: SingleChildScrollView(
@@ -63,7 +64,7 @@ class _SignupState extends State<Signup> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  "Fill in your details to start shopping today",
+                  "fillInYourDetailsToStartShoppingToday".tr(),
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
@@ -72,15 +73,15 @@ class _SignupState extends State<Signup> {
                   children: [
                     Expanded(
                       child: CustomTextFormField(
-                        text: "First Name",
+                        text: "firstName".tr(),
                         controller: firstNameController,
                         prefixIcon: Icon(Icons.person),
                         validator: (input) {
                           if (input == null || input.trim().isEmpty) {
-                            return "Please enter your first name";
+                            return "firstNameIsRequired".tr();
                           }
                           if (!input.isValidString) {
-                            return "Letters only";
+                            return "lettersOnly".tr();
                           }
                           return null;
                         },
@@ -89,15 +90,15 @@ class _SignupState extends State<Signup> {
                     SizedBox(width: 8.w),
                     Expanded(
                       child: CustomTextFormField(
-                        text: "Last Name",
+                        text: "lastName".tr(),
                         controller: lastNameController,
                         prefixIcon: Icon(Icons.person),
                         validator: (input) {
                           if (input == null || input.trim().isEmpty) {
-                            return "Please enter your last name";
+                            return "lastNameIsRequired".tr();
                           }
                           if (!input.isValidString) {
-                            return "Letters only";
+                            return "lettersOnly".tr();
                           }
                           return null;
                         },
@@ -106,21 +107,21 @@ class _SignupState extends State<Signup> {
                   ],
                 ),
                 CustomTextFormField(
-                  text: "Email",
+                  text: "email".tr(),
                   controller: emailController,
                   prefixIcon: Icon(Icons.email),
                   validator: (input) {
                     if (input == null || input.trim().isEmpty) {
-                      return "Email is required";
+                      return "emailIsRequired".tr();
                     }
                     if(!input.isValidEmail){
-                      return "Email is not valid";
+                      return "emailIsNotValid".tr();
                     }
                     return null;
                   },
                 ),
                 CustomTextFormField(
-                  text: "Password",
+                  text: "password".tr(),
                   controller: passwordController,
                   prefixIcon: Icon(Icons.lock),
                   obscureText: isVisiblePassword,
@@ -136,16 +137,16 @@ class _SignupState extends State<Signup> {
                   ),
                   validator: (input){
                     if(input == null || input.trim().isEmpty){
-                      return "Password is required";
+                      return "passwordIsRequired".tr();
                     }
                     if(!input.isValidPassword){
-                      return "weak password";
+                      return "weakPassword".tr();
                     }
                     return null;
                   },
                 ),
                 CustomTextFormField(
-                  text: "Re-Password",
+                  text: "rePassword".tr(),
                   controller: rePasswordController,
                   prefixIcon: Icon(Icons.lock),
                   obscureText: isVisibleRePassword,
@@ -161,10 +162,10 @@ class _SignupState extends State<Signup> {
                   ),
                   validator: (input){
                     if(input == null || input.trim().isEmpty){
-                      return "Confirm your password";
+                      return "confirmYourPassword".tr();
                     }
                     if(input != passwordController.text){
-                      return "Password not match";
+                      return "passwordNotMatch".tr();
                     }
                     return null;
                   },
@@ -186,22 +187,22 @@ class _SignupState extends State<Signup> {
                         text: TextSpan(
                           children: [
                             TextSpan(
-                              text: "I agree to the ",
+                              text: "iAgreeToThe".tr(),
                               style: Theme.of(context).textTheme.bodySmall!
                                   .copyWith(fontWeight: FontWeight.w500),
                             ),
                             TextSpan(
-                              text: "Terms of Service ",
+                              text: "termsOfService".tr(),
                               style: Theme.of(context).textTheme.labelSmall!
                                   .copyWith(decoration: TextDecoration.none),
                             ),
                             TextSpan(
-                              text: "and ",
+                              text: "and".tr(),
                               style: Theme.of(context).textTheme.bodySmall!
                                   .copyWith(fontWeight: FontWeight.w500),
                             ),
                             TextSpan(
-                              text: "Privacy Policy",
+                              text: "privacyPolicy".tr(),
                               style: Theme.of(context).textTheme.labelSmall!
                                   .copyWith(decoration: TextDecoration.none),
                             ),
@@ -213,7 +214,7 @@ class _SignupState extends State<Signup> {
                 ),
                 SizedBox(height: 16.h),
                 CustomElevatedButton(
-                  text: "Signup",
+                  text: "signup".tr(),
                   padding: REdgeInsets.all(12),
                   onPressed: signup,
                 ),

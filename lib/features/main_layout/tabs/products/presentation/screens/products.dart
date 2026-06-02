@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/colors_manager.dart';
 import 'package:ecommerce/core/widgets/custom_product.dart';
@@ -26,7 +27,7 @@ class _ProductsState extends State<Products> {
           child: Column(
             children: [
               CustomTextFormField(
-                text: "Search",
+                text: "search".tr(),
                 prefixIcon: Icon(Icons.search),
                 suffixIcon: Icon(Icons.tune),
               ),
