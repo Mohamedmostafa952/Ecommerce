@@ -1,8 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/core/resources/assets_manager.dart';
+import 'package:ecommerce/features/main_layout/tabs/cart/presentation/screens/cart.dart';
+import 'package:ecommerce/features/main_layout/tabs/explore/presentation/screens/products.dart';
 import 'package:ecommerce/features/main_layout/tabs/favorite/presentation/screens/favorite.dart';
 import 'package:ecommerce/features/main_layout/tabs/home/presentation/screens/home.dart';
-import 'package:ecommerce/features/main_layout/tabs/products/presentation/screens/products.dart';
 import 'package:ecommerce/features/main_layout/tabs/profile/presentation/screens/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -17,7 +18,13 @@ class MainLayout extends StatefulWidget {
 class _MainLayoutState extends State<MainLayout> {
   int currentIndex = 0;
 
-  List<Widget> tabs = [Home(), Products(), Favorite(), Profile()];
+  List<Widget> get tabs => [Home(), Products(), Cart(), Favorite(goToExplore: goToExplore,), Profile()];
+
+  void goToExplore(){
+    setState(() {
+      currentIndex = 1;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,14 +49,22 @@ class _MainLayoutState extends State<MainLayout> {
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
               currentIndex == 1
-                  ? SvgIconsManager.selectedProductIcon
-                  : SvgIconsManager.unselectedProductIcon,
+                  ? SvgIconsManager.selectedSearchIcon
+                  : SvgIconsManager.unselectedSearchIcon,
             ),
             label: "explore".tr(),
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
               currentIndex == 2
+                  ? SvgIconsManager.selectedCartIcon
+                  : SvgIconsManager.unselectedCartIcon,
+            ),
+            label: "Cart"
+          ),
+          BottomNavigationBarItem(
+            icon: SvgPicture.asset(
+              currentIndex == 3
                   ? SvgIconsManager.selectedFavoriteIcon
                   : SvgIconsManager.unselectedFavoriteIcon,
             ),
@@ -57,7 +72,7 @@ class _MainLayoutState extends State<MainLayout> {
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(
-              currentIndex == 3
+              currentIndex == 4
                   ? SvgIconsManager.selectedProfileIcon
                   : SvgIconsManager.unselectedProfileIcon,
             ),
@@ -67,4 +82,6 @@ class _MainLayoutState extends State<MainLayout> {
       ),
     );
   }
+
+
 }

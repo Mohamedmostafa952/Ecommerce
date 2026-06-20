@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/constants_manager.dart';
 import 'package:ecommerce/core/widgets/custom_product.dart';
@@ -76,7 +75,7 @@ class _HomeState extends State<Home> {
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 16.0),
               child: Text(
-                "mostRecent".tr(),
+                "Most Recent",
                 style: Theme.of(context).textTheme.displayMedium,
               ),
             ),
@@ -100,7 +99,7 @@ class _HomeState extends State<Home> {
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 16.0),
               child: Text(
-                "mostPopular".tr(),
+                "Most Popular",
                 style: Theme.of(context).textTheme.displayMedium,
               ),
             ),

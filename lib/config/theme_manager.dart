@@ -50,7 +50,7 @@ class ThemeManager {
       titleSmall: GoogleFonts.poppins(
         fontWeight: FontWeight.w300,
         fontSize: 14.sp,
-        color: ColorsManager.black
+        color: ColorsManager.black,
       ),
       displaySmall: GoogleFonts.poppins(
         fontWeight: FontWeight.w600,
@@ -60,7 +60,18 @@ class ThemeManager {
       displayMedium: GoogleFonts.poppins(
         fontWeight: FontWeight.w600,
         fontSize: 18.sp,
-        color: ColorsManager.black
+        color: ColorsManager.black,
+      ),
+      headlineSmall: GoogleFonts.poppins(
+        fontWeight: FontWeight.w600,
+        fontSize: 16.sp,
+        color: ColorsManager.grey,
+        textStyle: TextStyle(decoration: TextDecoration.lineThrough)
+      ),
+      labelLarge: GoogleFonts.poppins(
+        fontWeight: FontWeight.w600,
+        fontSize: 14.sp,
+        color: ColorsManager.white
       )
     ),
     inputDecorationTheme: InputDecorationTheme(
@@ -94,12 +105,12 @@ class ThemeManager {
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12.r),
-              side: BorderSide(color: ColorsManager.black)
-          ),
-          padding: REdgeInsets.all(12)
-      )
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          side: BorderSide(color: ColorsManager.black),
+        ),
+        padding: REdgeInsets.all(12),
+      ),
     ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: ColorsManager.whiteF8,
@@ -115,6 +126,6 @@ class ThemeManager {
         fontSize: 12.sp,
         color: ColorsManager.purple,
       ),
-    )
+    ),
   );
 }
