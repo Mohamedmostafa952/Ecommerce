@@ -11,7 +11,12 @@ class ImagesManager {
   static const String carouselSlider2 = "$base/carousel_slider2.webp";
   static const String carouselSlider3 = "$base/carousel_slider3.webp";
   static const String product = "$base/product.png";
+  static const String product2 = "$base/product2.jpeg";
+  static const String product3 = "$base/product3.jpeg";
   static const String clothes = "$base/clothes.jpeg";
+  static const String bag = "$base/bag_img.png";
+  static const String adidas = "$base/adidas.png";
+  static const String heart = "$base/heart.png";
 }
 
 class SvgIconsManager {
@@ -26,8 +31,14 @@ class SvgIconsManager {
   static const String unselectedFavoriteIcon = "$base/unselected_favorite_icon.svg";
   static const String unselectedProductIcon = "$base/unselected_product_icon.svg";
   static const String unselectedProfileIcon = "$base/unselected_profile_icon.svg";
+  static const String unselectedSearchIcon = "$base/unselected_search_icon.svg";
+  static const String selectedSearchIcon = "$base/selected_search_icon.svg";
+  static const String unselectedCartIcon = "$base/unselected_cart_icon.svg";
+  static const String selectedCartIcon = "$base/selected_cart_icon.svg";
   static const String notificationIcon = "$base/notification_icon.svg";
   static const String filterIcon = "$base/filter_icon.svg";
   static const String langIcon = "$base/language_icon.svg";
   static const String infoIcon = "$base/info_icon.svg";
+  static const String subtract = "$base/subtract_icon.svg";
+  static const String plus = "$base/plus_icon.svg";
 }

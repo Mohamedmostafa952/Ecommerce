@@ -2,7 +2,8 @@ import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/colors_manager.dart';
 import 'package:ecommerce/core/widgets/custom_product.dart';
 import 'package:ecommerce/core/widgets/custom_text_form_field.dart';
-import 'package:ecommerce/features/main_layout/tabs/products/widgets/category_tab.dart';
+import 'package:ecommerce/features/main_layout/tabs/explore/widgets/category_tab.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -16,6 +17,17 @@ class Products extends StatefulWidget {
 
 class _ProductsState extends State<Products> {
   int selectedIndex = 0;
+
+  List<String> categories = [
+    "All",
+    "T-shirts",
+    "Jeans",
+    "Shoes",
+    "Joggers",
+    "Jackets",
+    "Hoodies",
+    "Shorts",
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +44,7 @@ class _ProductsState extends State<Products> {
               ),
               SizedBox(height: 8.h),
               DefaultTabController(
-                length: 6,
+                length: categories.length,
                 child: TabBar(
                   indicatorColor: Colors.transparent,
                   dividerColor: Colors.transparent,
@@ -45,13 +57,13 @@ class _ProductsState extends State<Products> {
                       selectedIndex = newIndex;
                     });
                   },
-                  tabs: List.generate(6, (index) {
-                    return CategoryTab(
-                      title: "Clothes",
-                      imagePath: ImagesManager.clothes,
+                  tabs: List.generate(
+                    categories.length,
+                    (index) => CategoryTab(
+                      title: categories[index],
                       isCategoryClicked: selectedIndex == index,
-                    );
-                  }),
+                    ),
+                  ),
                 ),
               ),
               SizedBox(height: 10.h),
@@ -61,13 +73,14 @@ class _ProductsState extends State<Products> {
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.8,
+                  childAspectRatio: 0.75,
                 ),
                 itemCount: 15,
                 itemBuilder: (context, index) => CustomProduct(
-                  imagePath: ImagesManager.product,
-                  price: "16.335",
+                  imagePath: ImagesManager.product2,
+                  price: 40,
                   title: "Nike Air Force",
+                  priceAfterDiscount: 30,
                 ),
               ),
             ],
