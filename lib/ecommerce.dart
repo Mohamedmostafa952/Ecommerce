@@ -18,7 +18,7 @@ class Ecommerce extends StatelessWidget {
       builder: (_, child) => MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: ThemeManager.light,
-        initialRoute: Routes.login,
+        initialRoute: Routes.onboarding,
         onGenerateRoute: RoutesGenerator.getRoute,
         supportedLocales: context.supportedLocales,
         localizationsDelegates: context.localizationDelegates,

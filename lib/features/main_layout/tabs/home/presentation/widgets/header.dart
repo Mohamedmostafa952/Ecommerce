@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/colors_manager.dart';
 import 'package:flutter/material.dart';
@@ -25,7 +26,7 @@ class Header extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Hello!",
+                "welcomeBack".tr(),
                 style: Theme.of(context).textTheme.titleSmall,
               ),
               Text(

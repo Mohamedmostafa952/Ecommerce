@@ -60,7 +60,7 @@ class _MainLayoutState extends State<MainLayout> {
                   ? SvgIconsManager.selectedCartIcon
                   : SvgIconsManager.unselectedCartIcon,
             ),
-            label: "Cart"
+            label: "Cart".tr()
           ),
           BottomNavigationBarItem(
             icon: SvgPicture.asset(

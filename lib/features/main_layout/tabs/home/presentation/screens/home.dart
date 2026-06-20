@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:easy_localization/easy_localization.dart';
 import 'package:ecommerce/core/resources/assets_manager.dart';
 import 'package:ecommerce/core/resources/constants_manager.dart';
 import 'package:ecommerce/core/widgets/custom_product.dart';
+import 'package:ecommerce/core/widgets/custom_text_form_field.dart';
 import 'package:ecommerce/core/widgets/dots.dart';
 import 'package:ecommerce/features/main_layout/tabs/home/presentation/widgets/ads_page_view.dart';
 import 'package:ecommerce/features/main_layout/tabs/home/presentation/widgets/header.dart';
@@ -55,7 +57,17 @@ class _HomeState extends State<Home> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Header(),
-            SizedBox(height: 18.h),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 8.0,
+              ),
+              child: CustomTextFormField(
+                text: "search".tr(),
+                prefixIcon: Icon(Icons.search),
+                suffixIcon: Icon(Icons.tune),
+              ),
+            ),
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 16.0),
               child: AdsPageView(
@@ -72,50 +84,50 @@ class _HomeState extends State<Home> {
               padding: REdgeInsets.symmetric(vertical: 12.0),
               child: Dots(currentPage: currentIndex),
             ),
+            SizedBox(height: 8.h),
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 16.0),
               child: Text(
-                "Most Recent",
+                "mostRecent".tr(),
                 style: Theme.of(context).textTheme.displayMedium,
               ),
             ),
             SizedBox(height: 8.h),
             SizedBox(
-              height: 220.h,
+              height: 215.h,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: 6,
                 itemBuilder: (context, index) => SizedBox(
                   width: 180.w,
                   child: CustomProduct(
-                    imagePath: ImagesManager.product,
-                    price: "35.00",
-                    title: "Nike Shoes sneakers original",
+                    imagePath: ImagesManager.product3,
+                    price: 2000,
+                    title: "Nike Air Force",
+                    priceAfterDiscount: 1000,
                   ),
                 ),
               ),
             ),
-            SizedBox(height: 8.h),
+            SizedBox(height: 10.h),
             Padding(
               padding: REdgeInsets.symmetric(horizontal: 16.0),
               child: Text(
-                "Most Popular",
+                "Brands".tr(),
                 style: Theme.of(context).textTheme.displayMedium,
               ),
             ),
-            SizedBox(height: 8.h),
             SizedBox(
-              height: 220.h,
-              child: ListView.builder(
+              height: 180.h,
+              child: GridView.builder(
                 scrollDirection: Axis.horizontal,
-                itemCount: 6,
-                itemBuilder: (context, index) => SizedBox(
-                  width: 180.w,
-                  child: CustomProduct(
-                    imagePath: ImagesManager.product,
-                    price: "35.00",
-                    title: "Nike Shoes sneakers original",
-                  ),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                ),
+                itemCount: 20,
+                itemBuilder: (context, index) => Container(
+                  decoration: BoxDecoration(shape: BoxShape.circle),
+                  child: Image.asset(ImagesManager.adidas),
                 ),
               ),
             ),
