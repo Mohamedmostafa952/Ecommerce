@@ -72,7 +72,12 @@ class ThemeManager {
         fontWeight: FontWeight.w600,
         fontSize: 14.sp,
         color: ColorsManager.white
-      )
+      ),
+      bodyLarge: GoogleFonts.poppins(
+        fontWeight: FontWeight.w500,
+        fontSize: 18.sp,
+        color: ColorsManager.purple,
+      ),
     ),
     inputDecorationTheme: InputDecorationTheme(
       prefixIconColor: ColorsManager.grey,

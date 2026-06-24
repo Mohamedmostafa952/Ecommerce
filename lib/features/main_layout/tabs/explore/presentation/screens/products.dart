@@ -38,10 +38,13 @@ class _ProductsState extends State<Products> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              CustomTextFormField(
-                text: "search".tr(),
-                prefixIcon: Icon(Icons.search),
-                suffixIcon: Icon(Icons.tune),
+              Padding(
+                padding: REdgeInsets.symmetric(horizontal: 8.0),
+                child: CustomTextFormField(
+                  text: "search".tr(),
+                  prefixIcon: Icon(Icons.search),
+                  suffixIcon: Icon(Icons.tune),
+                ),
               ),
               SizedBox(height: 8.h),
               DefaultTabController(
